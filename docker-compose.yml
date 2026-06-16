@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: nanolink-postgres-alt
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_DB: nanolink
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    volumes:
+      - postgres_data_alt:/var/lib/postgresql/data
+
+volumes:
+  postgres_data_alt:
